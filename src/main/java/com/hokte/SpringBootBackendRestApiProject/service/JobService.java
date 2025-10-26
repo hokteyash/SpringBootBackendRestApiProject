@@ -31,4 +31,12 @@ public class JobService {
     public JobPost deleteJob(int id) {
         return jobRepo.deleteJob(id);
     }
+
+    public void load() {
+        jobRepo.load();
+    }
+
+    public List<JobPost> searchByKeyword(String keyword) {
+        return jobRepo.searchByKeyword(keyword);
+    }
 }

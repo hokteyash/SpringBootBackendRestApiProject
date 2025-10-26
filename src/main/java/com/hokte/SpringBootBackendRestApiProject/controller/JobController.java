@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:3000")
 public class JobController {
 
     @Autowired
@@ -47,4 +48,13 @@ public class JobController {
         return jobService.deleteJob(id);
     }
 
+    @GetMapping("jobs/keyword/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable("keyword") String keyword){
+        return jobService.searchByKeyword(keyword);
+    }
+
+    @GetMapping("load")
+    public void load(){
+        jobService.load();
+    }
 }
